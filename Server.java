@@ -11,11 +11,11 @@ public class Server {
 
         try {
             ServerSocket serverSocket = new ServerSocket(port);
-            System.out.println("Mini-Redis " + port + " portunda dinleniyor...");
+            System.out.println("Mini-Redis is listening in the " + port + " port...");
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
-                System.out.println("Bir client bağlandı! IP: " + clientSocket.getInetAddress());
+                System.out.println("A client is connected! IP: " + clientSocket.getInetAddress());
 
                 ClientHandler waiter = new ClientHandler(clientSocket, db);
 

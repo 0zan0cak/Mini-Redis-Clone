@@ -30,33 +30,33 @@ public class ClientHandler implements Runnable {
                         if (parts.length >= 3) {
                             writer.println(db.set(parts[1], parts[2]));
                         } else {
-                            writer.println("HATA: Set komutu 2 parametre bekler (SET <param> xxxx)");
+                            writer.println("ERROR: Set command expects 2 parameters (SET <KEY> <VAL>)");
                         }
                     }
                     case "GET" -> {
                         if (parts.length >= 2) {
                             writer.println(db.get(parts[1]));
                         } else {
-                            writer.println("HATA: Get komutu 1 parametre bekler (GET <param>)");
+                            writer.println("ERROR: Get command expects 1 parameter (GET <KEY>)");
                         }
                     }
                     case "DELETE" -> {
                         if (parts.length >= 2) {
                             writer.println(db.delete(parts[1]));
                         } else {
-                            writer.println("HATA: Delete komutu 1 parametre bekler (Delete <param>)");
+                            writer.println("ERROR: Delete command expects 1 parameter (Delete <KEY>)");
                         }
                     }
                     case "SAVE" -> {
                         writer.println(db.save());
                     }
                     default ->
-                        writer.println("HATA: Bilinmeyen Komut");
+                        writer.println("ERROR: Unknown command");
                 }
             }
 
         } catch (IOException e) {
-            System.out.println("Bir istemci ayrıldı veya hata oluştu: " + e.getMessage());
+            System.out.println("A client disconnected or an error occurred: " + e.getMessage());
         }
     }
 }

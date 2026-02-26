@@ -36,9 +36,9 @@ public class Database {
                 writer.write(entry.getKey() + "," + entry.getValue());
                 writer.newLine();
             }
-            return "OK - Veritabanı diske kaydedildi!";
+            return "OK - The database has been saved to disk!";
         } catch (Exception e) {
-            return "HATA: Dosyaya yazilamadı!";
+            return "ERROR: Could not write to file!";
         }
     }
 
@@ -57,9 +57,9 @@ public class Database {
                     store.put(parts[0], parts[1]);
                 }
             }
-            System.out.println("Eski veritabanı başarıyla RAM'e yüklendi!");
+            System.out.println("The old database was successfully loaded into RAM!");
         } catch (Exception e) {
-            System.out.println("Veritabanı yüklenirken hata: " + e.getMessage());
+            System.out.println("Error loading database: " + e.getMessage());
         }
     }
 }
